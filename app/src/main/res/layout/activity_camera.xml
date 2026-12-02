@@ -7,5 +7,3 @@
     <Button android:id="@+id/btnCapture" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Jepret" android:layout_margin="16dp" />
 </LinearLayout>
-</atem:invoke>
-</atem:function_calls>
