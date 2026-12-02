@@ -25,10 +25,12 @@ class CameraActivity : AppCompatActivity() {
         val providerFuture = ProcessCameraProvider.getInstance(this)
         providerFuture.addListener({
             val provider = providerFuture.get()
-            val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
-            imageCapture = ImageCapture.Builder().build()
+            val surfaceProvider = previewView.getSurfaceProvider()
+            val preview = Preview.Builder().build().also { it.setSurfaceProvider(surfaceProvider) }
+            val capture = ImageCapture.Builder().build()
+            imageCapture = capture
             provider.unbindAll()
-            provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+            provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
         }, ContextCompat.getMainExecutor(this))
 
         findViewById<Button>(R.id.btnCapture).setOnClickListener {
