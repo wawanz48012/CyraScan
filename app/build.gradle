@@ -35,6 +35,11 @@ android {
             useLegacyPackaging true
         }
     }
+    applicationVariants.configureEach {
+        outputs.configureEach {
+            outputFileName = "CyraScan.apk"
+        }
+    }
 }
 
 dependencies {
